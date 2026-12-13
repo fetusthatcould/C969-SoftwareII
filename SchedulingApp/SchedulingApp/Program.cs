@@ -16,8 +16,9 @@ namespace SchedulingApp
             {
                 if (loginForm.ShowDialog() == DialogResult.OK)
                 {
-                    // Temporary verification until MainForm is added in Commit 3
-                    MessageBox.Show($"Welcome, {loginForm.LoggedInUser.UserName}!");
+                    
+                    //MessageBox.Show($"Welcome, {loginForm.LoggedInUser.UserName}!");
+                    Application.Run(new MainForm(loginForm.LoggedInUser));
                 }
             }
         }
