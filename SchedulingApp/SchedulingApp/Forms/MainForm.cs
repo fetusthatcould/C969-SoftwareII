@@ -70,7 +70,10 @@ namespace SchedulingApp.Forms
 
         private void btnCustomers_Click(object sender, EventArgs e)
         {
-            MessageBox.Show("Customer management will be wired up in Commit 4.");
+            using (var customerForm = new CustomerForm(_currentUser))
+            {
+                customerForm.ShowDialog();
+            }
         }
 
         private void btnAppointments_Click(object sender, EventArgs e)
