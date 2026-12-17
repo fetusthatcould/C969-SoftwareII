@@ -78,8 +78,12 @@ namespace SchedulingApp.Forms
 
         private void btnAppointments_Click(object sender, EventArgs e)
         {
-            MessageBox.Show("Appointment management will be wired up in Commit 5.");
+            using (var appointmentForm = new AppointmentForm(_currentUser))
+            {
+                appointmentForm.ShowDialog();
+            }
         }
+
 
         private void btnReports_Click(object sender, EventArgs e)
         {
