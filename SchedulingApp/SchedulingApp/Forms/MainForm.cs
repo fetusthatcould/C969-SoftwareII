@@ -184,7 +184,10 @@ namespace SchedulingApp.Forms
 
         private void btnReports_Click(object sender, EventArgs e)
         {
-            MessageBox.Show("Reports will be wired up in Commit 7.");
+            using (var reportsForm = new ReportsForm())
+            {
+                reportsForm.ShowDialog();
+            }
         }
 
         private void btnLogout_Click(object sender, EventArgs e)
