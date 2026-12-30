@@ -32,6 +32,8 @@ namespace SchedulingApp.Forms
 
         private void GenerateSelectedReport()
         {
+            Cursor = Cursors.WaitCursor;
+
             try
             {
                 List<Appointment> appointments = _appointmentRepo.GetAllAppointments();
@@ -69,6 +71,7 @@ namespace SchedulingApp.Forms
                         break;
                 }
 
+                lblReportSummary.Text += $"  (Last refreshed: {DateTime.Now:h:mm:ss tt})";
                 dgvReport.ClearSelection();
             }
             catch (Exception ex)
@@ -78,6 +81,10 @@ namespace SchedulingApp.Forms
                     "Report Error",
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Error);
+            }
+            finally
+            {
+                Cursor = Cursors.Default;
             }
         }
 
